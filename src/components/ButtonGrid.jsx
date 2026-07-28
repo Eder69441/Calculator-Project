@@ -1,6 +1,6 @@
 import Button from "./Button"
 
-const ButtonGrid = ({value}) => {
+const ButtonGrid = ({onButtonClick}) => {
     const buttons = [
         "7","8","9","÷",
         "4","5","6","x",
@@ -11,9 +11,9 @@ const ButtonGrid = ({value}) => {
   
     return (
         <div className="grid grid-cols-4 gap-2">
-            {buttons.map(button => (
-                <Button key={button}
-                value={button}/>
+            {buttons.map(prevbutton => (
+                <Button key={prevbutton}
+                value={prevbutton} onClick={onButtonClick}/>
                 ))}
 
         </div>

@@ -3,25 +3,57 @@ import Calculator from "./components/Calculator";
 
 function App() {
   const [display, setDisplay] = useState("0");
-  const [firstNumber, setFirstNumbre] = useState(null);
+  const [firstNumber, setFirstNumber] = useState(null);
   const [operator, setOperator] = useState(null);
+  const [waitingForSecondNumber, setWaitingForSecondNumber] = useState(false);
 
   const handleButtonClick = (value) => {
-    setDisplay(value);
     switch (value) {
       case "C":
         setDisplay("0");
-        setFirstNumbre(null);
+        setFirstNumber(null);
         setOperator(null);
         break;
+
+      case "+":
+        setFirstNumber(display);
+        setOperator("+");
+        setWaitingForSecondNumber(true);
+        break;
+      case "=":
+        let num1 = null
+        let num2 = null
+        let result = 0
+
+        switch (operator) {
+
+          case "+":
+            num1 = parseFloat(firstNumber)
+            num2 = parseFloat(display);
+            result = num1 + num2
+            setDisplay(result.toString())
+            break
+        }
+
+        setFirstNumber(null);
+        setOperator(null);
+        setWaitingForSecondNumber(false);
+        break;
+
       default:
-        if (display === "0") {
+        if (waitingForSecondNumber) {
           setDisplay(value);
+          setWaitingForSecondNumber(false);
         } else {
-          setDisplay(display + value);
-        } 
-        break
+          if (display === "0") {
+            setDisplay(value);
+          } else {
+            setDisplay(display + value);
+          }
+        }
+        break;
     }
+    console.log(firstNumber, operator, display);
   };
 
   return (
