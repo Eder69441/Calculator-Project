@@ -7,7 +7,41 @@ function App() {
   const [operator, setOperator] = useState(null);
   const [waitingForSecondNumber, setWaitingForSecondNumber] = useState(false);
 
+  const num1 = parseFloat(firstNumber);
+  const num2 = parseFloat(display);
+  const operators = ["+", "-", "x", "÷"];
+
+  const calculate = (num1, num2, operator) => {
+    switch (operator) {
+      case "+":
+        return num1 + num2;
+
+      case "x":
+        return num1 * num2;
+
+      case "-":
+        return num1 - num2;
+
+      case "÷":
+        if (num2 === 0) {
+          return "Math Error";
+        } else {
+          return num1 / num2;
+        }
+
+      default:
+        return num2;
+    }
+  };
+
   const handleButtonClick = (value) => {
+    
+
+    if (operators.includes(value)) {
+      setFirstNumber(display);
+      setOperator(value);
+      setWaitingForSecondNumber(true);
+    }
     switch (value) {
       case "C":
         setDisplay("0");
@@ -15,25 +49,9 @@ function App() {
         setOperator(null);
         break;
 
-      case "+":
-        setFirstNumber(display);
-        setOperator("+");
-        setWaitingForSecondNumber(true);
-        break;
       case "=":
-        let num1 = null
-        let num2 = null
-        let result = 0
-
-        switch (operator) {
-
-          case "+":
-            num1 = parseFloat(firstNumber)
-            num2 = parseFloat(display);
-            result = num1 + num2
-            setDisplay(result.toString())
-            break
-        }
+        const result = calculate(num1, num2, operator);
+        setDisplay(result.toString());
 
         setFirstNumber(null);
         setOperator(null);
@@ -53,7 +71,6 @@ function App() {
         }
         break;
     }
-    console.log(firstNumber, operator, display);
   };
 
   return (
